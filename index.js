@@ -12,6 +12,13 @@ const INTEGRATION_KEY =
   process.env.INTEGRATION_KEY || "b58aceed-0950-45e3-9c8a-8a346cea70ef";
 const USER_ID = process.env.USER_ID || "857268ff-0ce7-4976-9798-4b88cc1caaa0";
 
+// Root endpoint
+app.get("/", (req, res) => {
+  res.send(
+    "✅ DocuSign Token Server is running. Use /token to get your access token."
+  );
+});
+
 // Function to generate token
 async function generateToken() {
   const payload = {
